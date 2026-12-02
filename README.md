@@ -13,6 +13,8 @@ run, so an agent can say what a selection scheme would gain and how sure that is
 
 <!-- mcp-name: io.github.musharna/breedsim-mcp -->
 
+> **No longer maintained (December 2026).** Two pre-registered tests found no edge over Claude running AlphaSimR itself. With the R calls spelled out, both got the same answers (102 vs 99 of 102 on Opus 5.5; ties on Sonnet and Haiku). Asked in plain words, with no mention of replicates, Claude without the server ran 200 to 500 replicates on its own and reported their spread as often as with it: 30 of 30 runs on Opus, 29 of 30 on Haiku, at the same cost ([results](benchmarks/agent_qa/rescue_2026-12-02/RESULT.md)). Give Claude R with AlphaSimR instead. The package stays on PyPI but will get no further changes.
+
 ## Why replicates
 
 A single simulation run is not a result, and this API will not return one. Five seeds of an

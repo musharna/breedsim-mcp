@@ -6,6 +6,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Deprecated
+
+- No longer maintained. A pre-registered test (`benchmarks/agent_qa/rescue_2026-12-02/`)
+  found Claude reports the spread over replicates without the server as often as with
+  it, on Opus 5.5 and Haiku 5.5. The README opens with the note; the package is unchanged.
+
 ## [0.7.0] - 2026-11-13
 
 ### Changed
