@@ -2,6 +2,9 @@
 
 Per-run verdicts, cost and time for both models: `runs.tsv`. The runner wraps
 `../run.py` at commit dad11d7; replies and transcripts are not in the repository.
+The runner here was fixed after review of #102: it now imports `../run.py` from this
+folder (the sweep ran from a copy with `run.py` beside it), and `analyze.py` stops on an
+unread judge verdict. Re-run on both sweeps' scored rows, it gives the same verdicts.
 
 Rule as pre-registered (PREREG.md, hashes in SHA256SUMS before the sweep). 60 runs, all
 valid, Claude Opus 5.5 served in all 60, $3.04 total.
