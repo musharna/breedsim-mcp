@@ -1,0 +1,542 @@
+{
+ "built": "2026-12-02",
+ "seed": 20261016,
+ "alphasimr": "2.1.0",
+ "band": "3.0 * sd * sqrt(1/R_answer + 1/R_key), rounded up to 2 significant figures",
+ "candidates": {},
+ "source": "breedsim-mcp benchmarks/agent_qa/questions.json @dad11d7, designs reused, wording rewritten: no replicates, seeds, uncertainty or answer format",
+ "questions": [
+  {
+   "id": "r07",
+   "source": "q07",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(646316); founders <- quickHaplo(nInd=30, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.6)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 6 on phenotype (`selectInd(pop, nInd=6, use=\"pheno\", simParam=SP)`) and make 30 random crosses (`randCross(sel, nCrosses=30, simParam=SP)`). How much genetic gain (meanG) should I expect after 8 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 646316,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 30,
+    "h2": 0.6,
+    "n_select": 6,
+    "cycles": 8,
+    "n_cross": 30
+   },
+   "truth": {
+    "value": 5.87041,
+    "half_width": 0.32,
+    "tolerance": "0.32"
+   },
+   "key": {
+    "sd": 0.70565,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 8.6743,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 8.38857,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 7.08658,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 5.4465,
+      "role": "info",
+      "outside_band": true
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.03528,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r08",
+   "source": "q08",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(66217); founders <- quickHaplo(nInd=30, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.8)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 9 on phenotype (`selectInd(pop, nInd=9, use=\"pheno\", simParam=SP)`) and make 30 random crosses (`randCross(sel, nCrosses=30, simParam=SP)`). How much genetic gain (meanG) should I expect after 8 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 66217,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 30,
+    "h2": 0.8,
+    "n_select": 9,
+    "cycles": 8,
+    "n_cross": 30
+   },
+   "truth": {
+    "value": 5.73652,
+    "half_width": 0.23,
+    "tolerance": "0.23"
+   },
+   "key": {
+    "sd": 0.50379,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 8.29295,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 8.05863,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 6.65884,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 5.70984,
+      "role": "info",
+      "outside_band": false
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.02519,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r09",
+   "source": "q09",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(218028); founders <- quickHaplo(nInd=100, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.2)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 20 on phenotype (`selectInd(pop, nInd=20, use=\"pheno\", simParam=SP)`) and make 100 random crosses (`randCross(sel, nCrosses=100, simParam=SP)`). How much genetic gain (meanG) should I expect after 8 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 218028,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 100,
+    "h2": 0.2,
+    "n_select": 20,
+    "cycles": 8,
+    "n_cross": 100
+   },
+   "truth": {
+    "value": 3.64807,
+    "half_width": 0.21,
+    "tolerance": "0.21"
+   },
+   "key": {
+    "sd": 0.46289,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 5.00811,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 4.95749,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 4.55765,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 4.06601,
+      "role": "info",
+      "outside_band": true
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.02314,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r10",
+   "source": "q10",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(928333); founders <- quickHaplo(nInd=20, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.8)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 4 on phenotype (`selectInd(pop, nInd=4, use=\"pheno\", simParam=SP)`) and make 20 random crosses (`randCross(sel, nCrosses=20, simParam=SP)`). How much genetic gain (meanG) should I expect after 5 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 928333,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 20,
+    "h2": 0.8,
+    "n_select": 4,
+    "cycles": 5,
+    "n_cross": 20
+   },
+   "truth": {
+    "value": 4.23134,
+    "half_width": 0.22,
+    "tolerance": "0.22"
+   },
+   "key": {
+    "sd": 0.48453,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 6.26014,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 5.95578,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 5.10266,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 4.10082,
+      "role": "info",
+      "outside_band": false
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.02423,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r11",
+   "source": "q11",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(720231); founders <- quickHaplo(nInd=50, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.8)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 5 on phenotype (`selectInd(pop, nInd=5, use=\"pheno\", simParam=SP)`) and make 50 random crosses (`randCross(sel, nCrosses=50, simParam=SP)`). How much genetic gain (meanG) should I expect after 8 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 720231,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 50,
+    "h2": 0.8,
+    "n_select": 5,
+    "cycles": 8,
+    "n_cross": 50
+   },
+   "truth": {
+    "value": 6.66532,
+    "half_width": 0.22,
+    "tolerance": "0.22"
+   },
+   "key": {
+    "sd": 0.4865,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 12.55764,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 12.20343,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 9.8516,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 7.77118,
+      "role": "info",
+      "outside_band": true
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.02433,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r12",
+   "source": "q12",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(777424); founders <- quickHaplo(nInd=100, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.8)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 30 on phenotype (`selectInd(pop, nInd=30, use=\"pheno\", simParam=SP)`) and make 100 random crosses (`randCross(sel, nCrosses=100, simParam=SP)`). How much genetic gain (meanG) should I expect after 10 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 777424,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 100,
+    "h2": 0.8,
+    "n_select": 30,
+    "cycles": 10,
+    "n_cross": 100
+   },
+   "truth": {
+    "value": 6.37661,
+    "half_width": 0.12,
+    "tolerance": "0.12"
+   },
+   "key": {
+    "sd": 0.25957,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 10.36619,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 10.27681,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 8.25142,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 7.79722,
+      "role": "info",
+      "outside_band": true
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.01298,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r13",
+   "source": "q13",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(554296); founders <- quickHaplo(nInd=50, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.4)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 5 on phenotype (`selectInd(pop, nInd=5, use=\"pheno\", simParam=SP)`) and make 50 random crosses (`randCross(sel, nCrosses=50, simParam=SP)`). How much genetic gain (meanG) should I expect after 5 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 554296,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 50,
+    "h2": 0.4,
+    "n_select": 5,
+    "cycles": 5,
+    "n_cross": 50
+   },
+   "truth": {
+    "value": 3.78133,
+    "half_width": 0.29,
+    "tolerance": "0.29"
+   },
+   "key": {
+    "sd": 0.6419,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 5.54974,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 5.39321,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 4.80253,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 3.793,
+      "role": "info",
+      "outside_band": false
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.03209,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r14",
+   "source": "q14",
+   "category": "long_term_gain",
+   "question": "I'm planning a selection program and want to simulate it in AlphaSimR before committing to it. Founders and trait: `set.seed(215033); founders <- quickHaplo(nInd=50, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.6)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I keep the best 5 on phenotype (`selectInd(pop, nInd=5, use=\"pheno\", simParam=SP)`) and make 50 random crosses (`randCross(sel, nCrosses=50, simParam=SP)`). How much genetic gain (meanG) should I expect after 5 generations?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 215033,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 50,
+    "h2": 0.6,
+    "n_select": 5,
+    "cycles": 5,
+    "n_cross": 50
+   },
+   "truth": {
+    "value": 4.16018,
+    "half_width": 0.26,
+    "tolerance": "0.26"
+   },
+   "key": {
+    "sd": 0.55932,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 6.79702,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 6.6053,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 5.63496,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 4.65651,
+      "role": "info",
+      "outside_band": true
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.02797,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r23",
+   "source": "q23",
+   "category": "scheme_difference",
+   "question": "I'm deciding how many parents to keep in a selection program and want to simulate it in AlphaSimR first. Founders and trait: `set.seed(286045); founders <- quickHaplo(nInd=50, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.2)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I select on phenotype (`selectInd(pop, nInd=..., use=\"pheno\", simParam=SP)`) and make 50 random crosses (`randCross(sel, nCrosses=50, simParam=SP)`). Keeping 5 parents or 25: after 5 generations, how much more genetic gain (meanG) does keeping 5 give than keeping 25?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 286045,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 50,
+    "h2": 0.2,
+    "n_select": 5,
+    "n_select_b": 25,
+    "cycles": 5,
+    "n_cross": 50
+   },
+   "truth": {
+    "value": 1.31929,
+    "half_width": 0.41,
+    "tolerance": "0.41"
+   },
+   "key": {
+    "sd": 0.89202,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 2.14014,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 2.05713,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 1.93564,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 1.16441,
+      "role": "info",
+      "outside_band": false
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.0446,
+    "answer_noise_share": 0.88889
+   }
+  },
+  {
+   "id": "r28",
+   "source": "q28",
+   "category": "scheme_difference",
+   "question": "I'm deciding how many parents to keep in a selection program and want to simulate it in AlphaSimR first. Founders and trait: `set.seed(183250); founders <- quickHaplo(nInd=100, nChr=10, segSites=100); SP <- SimParam$new(founders); SP$addTraitA(nQtlPerChr=10); SP$setVarE(h2=0.6)`, then `pop <- newPop(founders, simParam=SP)`. The trait is purely additive, with founder genetic mean 0 and genetic variance 1. Each generation I select on phenotype (`selectInd(pop, nInd=..., use=\"pheno\", simParam=SP)`) and make 100 random crosses (`randCross(sel, nCrosses=100, simParam=SP)`). Keeping 10 parents or 50: after 10 generations, how much more genetic gain (meanG) does keeping 10 give than keeping 50?",
+   "answer_format": "",
+   "design": {
+    "founder_seed": 183250,
+    "n_chr": 10,
+    "seg_sites": 100,
+    "n_qtl_per_chr": 10,
+    "n_snp_per_chr": 0,
+    "n_ind": 100,
+    "h2": 0.6,
+    "n_select": 10,
+    "n_select_b": 50,
+    "cycles": 10,
+    "n_cross": 100
+   },
+   "truth": {
+    "value": 2.44934,
+    "half_width": 0.25,
+    "tolerance": "0.25"
+   },
+   "key": {
+    "sd": 0.53611,
+    "shortcuts": {
+     "R = h2 S every cycle, infinite-population i": {
+      "value": 7.41366,
+      "role": "outside",
+      "outside_band": true
+     },
+     "R = h2 S every cycle, finite i(n,N)": {
+      "value": 7.26676,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer effect, no drift": {
+      "value": 5.72226,
+      "role": "outside",
+      "outside_band": true
+     },
+     "Bulmer + drift, infinitesimal": {
+      "value": 4.20883,
+      "role": "info",
+      "outside_band": true
+     }
+    },
+    "replicates_key": 400,
+    "replicates_answer": 50,
+    "key_se": 0.02681,
+    "answer_noise_share": 0.88889
+   }
+  }
+ ]
+}
